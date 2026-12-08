@@ -4,18 +4,29 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Wedding Invitation｜誠摯邀請</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Great+Vibes&family=Noto+Serif+TC:wght@400;500&display=swap" rel="stylesheet">
   <style>
     :root {
-      /* 藍白色系主視覺設定 */
-      --bg-top: #e8f1f8;            /* 柔和天藍漸層頂部 */
-      --bg-bottom: #f8fbfe;         /* 乾淨微藍白漸層底部 */
-      --surface-color: #ffffff;       /* 卡片與按鈕底色 */
-      --primary-blue: #4a779d;        /* 主色調（霧霾藍） */
-      --primary-dark: #355876;        /* 深藍陰影與強調色 */
-      --accent-light: #dce8f2;        /* 淺藍邊框與點綴 */
-      --seal-color: #c8a96e;          /* 淡香檳金印章 */
-      --text-main: #2c3e50;           /* 深藍灰主文字 */
-      --text-muted: #64748b;          /* 次要說明文字 */
+      --bg-top: #e8f1f8;
+      --bg-bottom: #f8fbfe;
+      --surface-color: #ffffff;
+      --primary-blue: #4a779d;
+      --primary-dark: #355876;
+      --accent-light: #dce8f2;
+      --text-main: #2c3e50;
+      --text-muted: #64748b;
+
+      /* 信封配色（米杏色） */
+      --paper: #f3e4d6;
+      --paper-light: #f8ede2;
+      --paper-dark: #e6d1bf;
+      --rose-gold: #c98f78;
+
+      /* ★ 電子喜帖背景圖：請把你的圖片命名為 bg.jpg 並放在這個 HTML 同一個資料夾，
+           或把下面網址換成你自己的圖片網址 */
+      --envelope-bg-image: url("bg.jpg");
     }
 
     * {
@@ -42,7 +53,6 @@
       transition: opacity 0.55s ease;
     }
 
-    /* 細膩的藍白點點背景層，增加質感不單調 */
     body::before {
       content: "";
       position: fixed;
@@ -67,11 +77,7 @@
       z-index: 200;
       transition: opacity 0.5s ease, visibility 0.5s ease;
     }
-
-    #loader.hidden {
-      opacity: 0;
-      visibility: hidden;
-    }
+    #loader.hidden { opacity: 0; visibility: hidden; }
 
     .loader-text {
       font-size: 13px;
@@ -80,7 +86,6 @@
       margin-bottom: 14px;
       font-weight: 500;
     }
-
     .progress-bar-bg {
       width: 210px;
       height: 4px;
@@ -88,7 +93,6 @@
       border-radius: 999px;
       overflow: hidden;
     }
-
     .progress-bar-fill {
       width: 0%;
       height: 100%;
@@ -110,12 +114,7 @@
       transition: opacity 0.7s ease, transform 0.7s ease, visibility 0.7s ease;
       z-index: 10;
     }
-
-    .menu-screen.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
+    .menu-screen.visible { opacity: 1; transform: translateY(0); }
     .menu-screen.hidden {
       opacity: 0;
       transform: translateY(-10px);
@@ -136,7 +135,6 @@
       font-weight: 600;
       box-shadow: 0 4px 12px rgba(53, 88, 118, 0.05);
     }
-
     .hero-title {
       font-size: 24px;
       font-weight: 600;
@@ -144,21 +142,18 @@
       color: var(--text-main);
       margin-bottom: 8px;
     }
-
     .hero-date {
       font-size: 14px;
       letter-spacing: 2px;
       color: var(--text-muted);
       margin-bottom: 34px;
     }
-
     .option-list {
       width: 100%;
       display: flex;
       flex-direction: column;
       gap: 16px;
     }
-
     .option-btn {
       width: 100%;
       background: rgba(255, 255, 255, 0.94);
@@ -172,70 +167,36 @@
       color: var(--text-main);
       cursor: pointer;
       box-shadow: 0 10px 25px rgba(53, 88, 118, 0.08);
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      font-family: inherit;
     }
-
     .option-btn:hover,
     .option-btn:active {
       transform: translateY(-2px);
       border-color: var(--primary-blue);
       box-shadow: 0 14px 28px rgba(53, 88, 118, 0.13);
     }
-
     .option-btn.primary {
       background: linear-gradient(135deg, var(--primary-blue), var(--primary-dark));
       border-color: transparent;
       color: #ffffff;
     }
-
-    .option-left {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      text-align: left;
-    }
-
+    .option-left { display: flex; align-items: center; gap: 14px; text-align: left; }
     .option-icon {
-      width: 44px;
-      height: 44px;
+      width: 44px; height: 44px;
       border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      display: flex; align-items: center; justify-content: center;
       font-size: 20px;
       flex-shrink: 0;
       background: rgba(255, 255, 255, 0.18);
     }
+    .option-btn:not(.primary) .option-icon { background: var(--bg-top); color: var(--primary-dark); }
+    .option-title { font-size: 16px; font-weight: 600; letter-spacing: 1.5px; margin-bottom: 3px; }
+    .option-sub { font-size: 12px; opacity: 0.82; letter-spacing: 0.5px; }
+    .option-arrow { font-size: 18px; opacity: 0.8; transition: transform 0.2s ease; }
+    .option-btn:hover .option-arrow { transform: translateX(3px); }
 
-    .option-btn:not(.primary) .option-icon {
-      background: var(--bg-top);
-      color: var(--primary-dark);
-    }
-
-    .option-title {
-      font-size: 16px;
-      font-weight: 600;
-      letter-spacing: 1.5px;
-      margin-bottom: 3px;
-    }
-
-    .option-sub {
-      font-size: 12px;
-      opacity: 0.82;
-      letter-spacing: 0.5px;
-    }
-
-    .option-arrow {
-      font-size: 18px;
-      opacity: 0.8;
-      transition: transform 0.2s ease;
-    }
-
-    .option-btn:hover .option-arrow {
-      transform: translateX(3px);
-    }
-
-    /* --- 3. 互動信封畫面 --- */
+    /* --- 3. 互動信封畫面（背景＝你提供的水面雛菊圖） --- */
     .envelope-stage {
       position: fixed;
       inset: 0;
@@ -243,61 +204,89 @@
       flex-direction: column;
       justify-content: center;
       align-items: center;
+      /* 圖片載入失敗時，會顯示下方的青藍色漸層當備用底色 */
       background:
-        radial-gradient(circle at 85% 12%, rgba(122, 168, 209, 0.24) 0%, transparent 45%),
-        radial-gradient(circle at 15% 88%, rgba(200, 169, 110, 0.14) 0%, transparent 48%),
-        linear-gradient(170deg, var(--bg-top) 0%, #f1f6fb 52%, var(--bg-bottom) 100%);
+        var(--envelope-bg-image) center / cover no-repeat,
+        radial-gradient(circle at 30% 20%, #5f9fb0 0%, transparent 55%),
+        linear-gradient(170deg, #3d7f93 0%, #2f6678 55%, #5b9aab 100%);
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
       transition: opacity 0.5s ease, visibility 0.5s ease;
       z-index: 50;
     }
-
-    .envelope-stage.active {
-      opacity: 1;
-      visibility: visible;
-      pointer-events: auto;
+    /* 輕微暗化，讓白色文字更清楚 */
+    .envelope-stage::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(10, 40, 55, 0.18);
+      pointer-events: none;
     }
+    .envelope-stage > * { position: relative; }
+    .envelope-stage.active { opacity: 1; visibility: visible; pointer-events: auto; }
 
     .back-btn {
       position: absolute;
       top: 24px;
       left: 20px;
-      background: rgba(255, 255, 255, 0.92);
-      border: 1px solid var(--accent-light);
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.6);
       color: var(--primary-dark);
       font-size: 13px;
       letter-spacing: 1px;
       padding: 8px 14px;
       border-radius: 999px;
       cursor: pointer;
-      box-shadow: 0 4px 12px rgba(53, 88, 118, 0.06);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+      font-family: inherit;
+      z-index: 10;
+      transition: opacity 0.3s ease;
     }
 
+    /* 標題文字：婚禮邀請函 / Wedding Invitation */
+    .stage-title {
+      text-align: center;
+      margin-bottom: 26px;
+      color: #fbefe0;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+      transition: opacity 0.4s ease;
+    }
+    .stage-title .zh {
+      font-family: "Noto Serif TC", serif;
+      font-size: 15px;
+      letter-spacing: 4px;
+      margin-bottom: 2px;
+    }
+    .stage-title .en {
+      font-family: "Great Vibes", "Snell Roundhand", cursive;
+      font-size: 54px;
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+
+    /* 信封本體 */
     .envelope-wrapper {
       position: relative;
-      width: 300px;
-      height: 200px;
+      width: 320px;
+      height: 188px;
       cursor: pointer;
       perspective: 1000px;
+      filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.28));
     }
-
     .envelope-back {
       position: absolute;
       inset: 0;
-      background: var(--primary-dark);
-      border-radius: 8px;
-      box-shadow: 0 18px 36px rgba(53, 88, 118, 0.2);
+      background: var(--paper-dark);
+      border-radius: 10px;
     }
-
     .letter {
       position: absolute;
       left: 12px;
       right: 12px;
       bottom: 10px;
-      height: 175px;
-      background: var(--surface-color);
+      height: 165px;
+      background: #fffdfa;
       border-radius: 6px;
       padding: 20px;
       display: flex;
@@ -305,121 +294,151 @@
       justify-content: center;
       align-items: center;
       text-align: center;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
       transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
       z-index: 2;
     }
-
     .letter-label {
-      font-size: 11px;
-      letter-spacing: 3px;
-      color: var(--primary-blue);
+      font-family: "Cormorant Garamond", serif;
+      font-size: 12px;
+      letter-spacing: 4px;
+      color: var(--rose-gold);
       margin-bottom: 8px;
     }
-
     .letter-heading {
+      font-family: "Noto Serif TC", serif;
       font-size: 20px;
-      font-weight: 600;
-      letter-spacing: 2px;
-      color: var(--text-main);
+      font-weight: 500;
+      letter-spacing: 3px;
+      color: #5b4638;
       margin-bottom: 6px;
     }
-
     .letter-date {
-      font-size: 13px;
-      letter-spacing: 1.5px;
-      color: var(--text-muted);
+      font-family: "Cormorant Garamond", serif;
+      font-size: 15px;
+      letter-spacing: 2px;
+      color: #8a7466;
     }
 
+    /* 信封前片（左、右、下三塊） */
     .envelope-front {
       position: absolute;
       inset: 0;
       z-index: 3;
       pointer-events: none;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .envelope-front i { position: absolute; inset: 0; display: block; }
+    .envelope-front .left {
+      background: linear-gradient(100deg, var(--paper-light), var(--paper));
+      clip-path: polygon(0 0, 0 100%, 52% 56%);
+    }
+    .envelope-front .right {
+      background: linear-gradient(260deg, var(--paper-light), var(--paper));
+      clip-path: polygon(100% 0, 100% 100%, 48% 56%);
+    }
+    .envelope-front .bottom {
+      background: linear-gradient(180deg, var(--paper), var(--paper-light));
+      clip-path: polygon(0 100%, 100% 100%, 50% 50%);
     }
 
-    .envelope-front::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-left: 150px solid var(--primary-blue);
-      border-right: 150px solid var(--primary-blue);
-      border-top: 100px solid transparent;
-      border-bottom: 100px solid var(--primary-dark);
-      border-radius: 0 0 8px 8px;
-    }
-
+    /* 信封蓋（含蕾絲邊，用 SVG 在下方 script 繪製） */
     .envelope-flap {
       position: absolute;
       top: 0;
       left: 0;
-      width: 0;
-      height: 0;
-      border-left: 150px solid transparent;
-      border-right: 150px solid transparent;
-      border-top: 115px solid #5c89b0;
+      width: 320px;
+      height: 118px;
       transform-origin: top center;
       transition: transform 0.6s ease, z-index 0.2s;
       z-index: 4;
+      backface-visibility: visible;
     }
+    .envelope-flap svg { width: 100%; height: 100%; display: block; overflow: visible; }
 
+    /* 玫瑰金蠟封 */
     .wax-seal {
       position: absolute;
-      top: 90px;
+      top: 84px;
       left: 50%;
       transform: translateX(-50%);
-      width: 46px;
+      width: 52px;
       height: 46px;
-      background: radial-gradient(circle at 35% 35%, #e3ca96, var(--seal-color));
-      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #e8b9a2 0%, #cf9880 55%, #b57a63 100%);
+      border-radius: 48% 52% 50% 50% / 52% 48% 52% 48%;
       z-index: 5;
       display: flex;
       justify-content: center;
       align-items: center;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+      box-shadow: 0 3px 8px rgba(80, 40, 25, 0.35), inset 0 1px 2px rgba(255, 235, 220, 0.6);
       transition: transform 0.3s ease, opacity 0.4s ease;
     }
-
-    .wax-seal::after {
-      content: "♥";
-      color: #ffffff;
-      font-size: 17px;
+    .wax-seal::before {
+      content: "";
+      position: absolute;
+      inset: 5px 6px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 230, 215, 0.55);
+    }
+    .wax-seal span {
+      font-family: "Great Vibes", cursive;
+      font-size: 19px;
+      color: rgba(255, 238, 226, 0.92);
+      text-shadow: 0 1px 1px rgba(120, 60, 40, 0.45);
+      letter-spacing: -1px;
     }
 
-    .hint {
-      margin-top: 32px;
-      font-size: 13px;
-      color: var(--primary-dark);
-      letter-spacing: 2px;
-      animation: pulse 1.8s infinite ease-in-out;
+    /* 提示文字 */
+    .hint-wrap {
+      margin-top: 30px;
+      text-align: center;
       transition: opacity 0.3s ease;
     }
-
+    .hint-en {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 15px;
+      letter-spacing: 2px;
+      color: #fbefe0;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.4);
+      margin-bottom: 8px;
+    }
+    .hint {
+      font-size: 13px;
+      color: #ffffff;
+      letter-spacing: 2px;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.4);
+      animation: pulse 1.8s infinite ease-in-out;
+    }
     @keyframes pulse {
-      0%, 100% { opacity: 0.45; transform: translateY(0); }
-      50% { opacity: 0.95; transform: translateY(-3px); }
+      0%, 100% { opacity: 0.55; transform: translateY(0); }
+      50% { opacity: 1; transform: translateY(-3px); }
     }
 
+    /* 開啟動畫 */
     .envelope-wrapper.open .wax-seal {
       opacity: 0;
       transform: translateX(-50%) scale(0.8);
       pointer-events: none;
     }
-
     .envelope-wrapper.open .envelope-flap {
       transform: rotateX(180deg);
       z-index: 1;
     }
-
     .envelope-wrapper.open .letter {
       transform: translateY(-85px);
       transition-delay: 0.35s;
     }
-
-    .envelope-stage.opened .hint,
-    .envelope-stage.opened .back-btn {
+    .envelope-stage.opened .hint-wrap,
+    .envelope-stage.opened .back-btn,
+    .envelope-stage.opened .stage-title {
       opacity: 0;
       pointer-events: none;
+    }
+
+    @media (max-width: 360px) {
+      .stage-title .en { font-size: 46px; }
+      .envelope-wrapper { transform: scale(0.92); }
     }
   </style>
 </head>
@@ -440,7 +459,6 @@
     <p class="hero-date">2027年1月24日 · 誠摯邀約</p>
 
     <div class="option-list">
-      <!-- 選項一：電子喜帖（先進入互動信封，再跳轉 Canva 網站） -->
       <button type="button" class="option-btn primary" id="openInvitationBtn">
         <div class="option-left">
           <div class="option-icon">✉️</div>
@@ -452,7 +470,6 @@
         <div class="option-arrow">›</div>
       </button>
 
-      <!-- 選項二：官方 LINE 帳號 -->
       <a class="option-btn" id="lineAccountLink" href="https://lin.ee/TBquWMQ" target="_blank" rel="noopener noreferrer">
         <div class="option-left">
           <div class="option-icon">💬</div>
@@ -470,6 +487,11 @@
   <section class="envelope-stage" id="envelopeStage" aria-label="互動式信封">
     <button type="button" class="back-btn" id="backToMenuBtn">‹ 返回選項</button>
 
+    <div class="stage-title">
+      <div class="zh">婚禮邀請函</div>
+      <div class="en">Wedding Invitation</div>
+    </div>
+
     <div class="envelope-wrapper" id="envelope">
       <div class="envelope-back"></div>
       <div class="letter">
@@ -477,23 +499,80 @@
         <div class="letter-heading">誠摯邀請</div>
         <div class="letter-date">2027.01.24</div>
       </div>
-      <div class="envelope-front"></div>
-      <div class="envelope-flap"></div>
-      <div class="wax-seal"></div>
+      <div class="envelope-front"><i class="left"></i><i class="right"></i><i class="bottom"></i></div>
+      <div class="envelope-flap" id="flap"></div>
+      <div class="wax-seal"><span>EL</span></div>
     </div>
-    <div class="hint">點擊信封拆開邀請函</div>
+
+    <div class="hint-wrap">
+      <div class="hint-en">TAP THE ENVELOPE TO OPEN</div>
+      <div class="hint">點擊信封拆開邀請函</div>
+    </div>
   </section>
 
   <script>
-    // 已填入你的 Canva 網站公開網址
     const CANVA_WEBSITE_URL = "https://ibex-qgfl9x.my.canva.site/harryminiwedding";
-
-    // 已填入你的 LINE 官方帳號加好友連結
     const LINE_OFFICIAL_URL = "https://lin.ee/TBquWMQ";
 
     document.getElementById("lineAccountLink").href = LINE_OFFICIAL_URL;
 
-    // 進度條載入後顯示雙選項首頁
+    /* ---- 繪製信封蓋：米色三角形 + 蕾絲花邊 ---- */
+    (function buildFlap() {
+      const W = 320, H = 118, tipX = 160, tipY = 108;
+      const svgNS = "http://www.w3.org/2000/svg";
+      let out = `<svg viewBox="0 0 ${W} ${H}" xmlns="${svgNS}">
+        <defs>
+          <linearGradient id="flapGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f8ede2"/>
+            <stop offset="1" stop-color="#f1dfcf"/>
+          </linearGradient>
+          <filter id="flapShadow" x="-5%" y="-5%" width="110%" height="120%">
+            <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#6b4a38" flood-opacity="0.25"/>
+          </filter>
+        </defs>
+        <path d="M0 8 Q0 0 8 0 L312 0 Q320 0 320 8 L${tipX + 14} ${tipY - 8} Q${tipX} ${tipY + 4} ${tipX - 14} ${tipY - 8} Z"
+              fill="url(#flapGrad)" filter="url(#flapShadow)"/>`;
+
+      // 沿著兩條斜邊產生扇形蕾絲
+      function lace(x1, y1, x2, y2, n) {
+        let d = "", flowers = "", dots = "";
+        const pts = [];
+        for (let i = 0; i <= n; i++) pts.push([x1 + (x2 - x1) * i / n, y1 + (y2 - y1) * i / n]);
+        d = `M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+        const r = Math.hypot(x2 - x1, y2 - y1) / n / 1.9;
+        for (let i = 1; i < pts.length; i++) {
+          d += ` A${r.toFixed(1)} ${r.toFixed(1)} 0 0 ${x2 > x1 ? 0 : 0} ${pts[i][0].toFixed(1)} ${pts[i][1].toFixed(1)}`;
+          dots += `<circle cx="${pts[i][0].toFixed(1)}" cy="${pts[i][1].toFixed(1)}" r="1.6" fill="#fffaf3"/>`;
+        }
+        return { d, dots, pts };
+      }
+      function flower(cx, cy, s) {
+        let f = "";
+        for (let k = 0; k < 5; k++) {
+          const a = (Math.PI * 2 * k) / 5 - Math.PI / 2;
+          f += `<circle cx="${(cx + Math.cos(a) * 3.2 * s).toFixed(1)}" cy="${(cy + Math.sin(a) * 3.2 * s).toFixed(1)}" r="${(2.6 * s).toFixed(1)}" fill="#fffaf3" stroke="#e6d1bf" stroke-width="0.4"/>`;
+        }
+        return f + `<circle cx="${cx}" cy="${cy}" r="${(1.6 * s).toFixed(1)}" fill="#f1d9b5"/>`;
+      }
+
+      const L = lace(10, 10, tipX - 14, tipY - 14, 9);
+      const R = lace(W - 10, 10, tipX + 14, tipY - 14, 9);
+      [L, R].forEach(e => {
+        out += `<path d="${e.d}" fill="none" stroke="#fffaf3" stroke-width="2.2" stroke-linecap="round" opacity="0.95"/>`;
+        out += `<path d="${e.d}" fill="none" stroke="#e0c9b6" stroke-width="0.6" transform="translate(0 2.5)" opacity="0.8"/>`;
+        out += e.dots;
+      });
+      // 花朵點綴
+      [1, 3, 5, 7].forEach(i => {
+        out += flower(L.pts[i][0], L.pts[i][1] + 5, i % 2 ? 1 : 0.8);
+        out += flower(R.pts[i][0], R.pts[i][1] + 5, i % 2 ? 1 : 0.8);
+      });
+      out += flower(18, 14, 1.2) + flower(W - 18, 14, 1.2);
+      out += `</svg>`;
+      document.getElementById("flap").innerHTML = out;
+    })();
+
+    /* ---- 載入進度條 ---- */
     const loader = document.getElementById("loader");
     const progressFill = document.getElementById("progressFill");
     const menuScreen = document.getElementById("menuScreen");
@@ -514,7 +593,7 @@
       }
     }, 110);
 
-    // 點擊「電子喜帖」→ 切換到互動信封畫面
+    /* ---- 互動 ---- */
     const openInvitationBtn = document.getElementById("openInvitationBtn");
     const envelopeStage = document.getElementById("envelopeStage");
     const backToMenuBtn = document.getElementById("backToMenuBtn");
@@ -532,7 +611,6 @@
       menuScreen.classList.remove("hidden");
     });
 
-    // 點擊信封 → 翻蓋抽卡並跳轉到 Canva 網站
     envelope.addEventListener("click", () => {
       if (isOpening) return;
       isOpening = true;
