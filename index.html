@@ -27,6 +27,9 @@
       /* ★ 電子喜帖背景圖：請把你的圖片命名為 bg.jpg 並放在這個 HTML 同一個資料夾，
            或把下面網址換成你自己的圖片網址 */
       --envelope-bg-image: url("bg.jpg");
+
+      /* ★ 首頁背景圖：請把圖片命名為 menu-bg.jpg 並放在這個 HTML 同一個資料夾 */
+      --menu-bg-image: url("menu-bg.jpg");
     }
 
     * {
@@ -38,9 +41,9 @@
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans TC", sans-serif;
+      /* 圖片找不到時，會顯示淡藍白漸層當備用底色 */
       background:
-        radial-gradient(circle at 85% 12%, rgba(122, 168, 209, 0.24) 0%, transparent 45%),
-        radial-gradient(circle at 15% 88%, rgba(200, 169, 110, 0.14) 0%, transparent 48%),
+        var(--menu-bg-image) center / cover no-repeat,
         linear-gradient(170deg, var(--bg-top) 0%, #f1f6fb 52%, var(--bg-bottom) 100%);
       color: var(--text-main);
       min-height: 100dvh;
@@ -63,6 +66,7 @@
       -webkit-mask-image: radial-gradient(circle at center, rgba(0,0,0,0.65) 0%, transparent 85%);
       pointer-events: none;
       z-index: 0;
+      display: none; /* 已改用圖片背景，隱藏原本的點點紋理 */
     }
 
     /* --- 1. 進度條載入畫面 --- */
@@ -501,7 +505,7 @@
       </div>
       <div class="envelope-front"><i class="left"></i><i class="right"></i><i class="bottom"></i></div>
       <div class="envelope-flap" id="flap"></div>
-      <div class="wax-seal"><span>HM</span></div>
+      <div class="wax-seal"><span>EL</span></div>
     </div>
 
     <div class="hint-wrap">
