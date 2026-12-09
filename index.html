@@ -505,7 +505,7 @@
       </div>
       <div class="envelope-front"><i class="left"></i><i class="right"></i><i class="bottom"></i></div>
       <div class="envelope-flap" id="flap"></div>
-      <div class="wax-seal"><span>HM</span></div>
+      <div class="wax-seal"><span>EL</span></div>
     </div>
 
     <div class="hint-wrap">
@@ -619,15 +619,13 @@
       if (isOpening) return;
       isOpening = true;
 
+      // 播放翻開動畫，結束後直接跳轉到 Canva（不淡出整個頁面，避免露出首頁背景圖）
       envelope.classList.add("open");
       envelopeStage.classList.add("opened");
 
       setTimeout(() => {
-        document.body.style.opacity = "0";
-        setTimeout(() => {
-          window.location.href = CANVA_WEBSITE_URL;
-        }, 500);
-      }, 1350);
+        window.location.href = CANVA_WEBSITE_URL;
+      }, 1300);
     });
   </script>
 </body>
